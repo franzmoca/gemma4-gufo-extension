@@ -609,7 +609,7 @@ std::unique_ptr<DeviceModel> DeviceModel::Upload(
     }
     // Rows in `draft_order`, so a draft step can score a leading range.
     const std::size_t row_bytes =
-        quant::QuantizedRowBytes(head.type, head.cols);
+        core::QuantizedRowBytes(head.type, head.cols);
     if (draft_order.size() == head.rows && row_bytes != 0 &&
         row_bytes % 16 == 0) {
       const std::size_t size = row_bytes * head.rows;
