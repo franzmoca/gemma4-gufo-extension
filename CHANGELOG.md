@@ -5,6 +5,19 @@ Notable user-facing changes are recorded here. Versions follow `version` in
 
 ## Unreleased
 
+Built on Gufo v0.40.0 (`37f2000f`); needs extension API 0.3.66 or later.
+
+### Build
+
+* **gufo:** builds on Gufo v0.40.0, which `flake.lock` now pins. Calls to
+  `QuantizedRowBytes` and `QuantizedBlockElements` use `gufo::core`, where
+  Gufo moved them (extension API 0.3.66), so the extension no longer builds on
+  Gufo v0.35.0.
+* **vision:** the projector fingerprint is computed with Gufo's
+  `gufo::crypto::Sha256Hasher` instead of OpenSSL, which Gufo no longer links
+  for extensions (extension API 0.3.60). The fingerprint is the same SHA-256
+  in lowercase hex, so prompt-cache entries for images stay valid.
+
 ## 0.2.2 (2026-11-23)
 
 Built on Gufo v0.35.0 (`0260e116`); needs extension API 0.3.20 or later.

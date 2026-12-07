@@ -67,6 +67,16 @@ in the `pr` tier (two sessions, 32,768 context), 61 pass; `image-detail`
 cache and metrics suites pass at a 65,536 context, apart from
 `cache-pressure` (below).
 
+On Gufo v0.40.0 (extension API 0.3.67, December 4, 2026), with 31B QAT
+(a Q4_K_M fine-tune of the QAT model) and 31B Q6_K, each
+with the MTP drafter and the BF16 projector, ROCm 10.1: on 31B QAT, eight
+greedy requests (arithmetic, translation, 338-token prose, thinking, a tool
+call, an image, a 6,402-token prompt and special-token spellings) return the
+same text as on v0.35.0, at the same decode speed. On 31B Q6_K the same
+requests succeed, and after a restart a 6,395-token prefix is restored from
+the disk cache. The ctest tests and the functional suites were not run on
+this revision.
+
 ## Known limits
 
 - The functional suites `image-detail` (it assumes Qwen's image token counts)
@@ -100,10 +110,10 @@ cache and metrics suites pass at a 65,536 context, apart from
 
 ## Build with Gufo
 
-The extension needs extension API 0.3.20 or later (Gufo v0.35.0, which
-requires every text runner to declare a scheduling profile,
-[#1175](https://github.com/gufo-org/gufo/pull/1175)); `flake.lock` pins the
-Gufo revision it was last built and tested with.
+The extension needs extension API 0.3.66 or later (Gufo v0.39.0, which
+moved `QuantizedRowBytes` and `QuantizedBlockElements` from `gufo::quant` to
+`gufo::core`); `flake.lock` pins the Gufo revision it was last built and
+tested with.
 
 ```sh
 git clone https://github.com/gufo-org/gufo
